@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="hy" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Բարի վերադարձ • Արսեն</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Armenian & Noto Serif Armenian for refined Armenian typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              950: '#0a0e0c',
+              900: '#0f1411',
+              800: '#161d19',
+              700: '#1f2923',
+              600: '#2b3830',
+            },
+            gold: {
+              300: '#f0dfae',
+              400: '#e5cc93',
+              500: '#d4b475',
+              600: '#b59454',
+            },
+            cream: '#f4f1ea',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Armenian"', 'Inter', 'sans-serif'],
+            serif: ['"Noto Serif Armenian"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0f1411;
+      color: #f4f1ea;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial gold ambient glow */
+    .bg-ambient {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 180, 117, 0.14) 0%, rgba(15, 20, 17, 0) 55%),
+        radial-gradient(circle at 10% 45%, rgba(212, 180, 117, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 90% 75%, rgba(212, 180, 117, 0.06) 0%, transparent 45%),
+        #0f1411;
+    }
+
+    /* Gold text gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f3e5bd 0%, #d4b475 50%, #b59454 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold shimmer button */
+    .btn-gold {
+      background: linear-gradient(135deg, #e5cc93 0%, #d4b475 55%, #b89552 100%);
+      color: #0f1411;
+      box-shadow: 0 10px 28px -8px rgba(212, 180, 117, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -8px rgba(212, 180, 117, 0.55);
+    }
+    .btn-gold:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Envelope cover screen fade */
+    #coverScreen {
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+    #coverScreen.opened {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Custom scrollbar hidden for swipe carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Delicate floating animation */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+    .animate-float {
+      animation: floatSoft 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-ambient min-h-screen antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- ==================== COVER / ENVELOPE SCREEN ==================== -->
+  <div id="coverScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-olive-950/98 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl border border-gold-500/30 bg-olive-800/90 p-8 text-center shadow-2xl relative overflow-hidden">
+      <!-- Corner decorative accents -->
+      <div class="pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold-500/50 rounded-tl-lg"></div>
+      <div class="pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold-500/50 rounded-tr-lg"></div>
+      <div class="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold-500/50 rounded-bl-lg"></div>
+      <div class="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold-500/50 rounded-br-lg"></div>
+
+      <!-- Crest Icon -->
+      <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/40 bg-olive-900/90 text-gold-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+      </div>
+
+      <p class="text-[11px] font-semibold tracking-[0.28em] text-gold-400 uppercase mb-3">
+        Վարդանյանների ընտանիք
+      </p>
+      <h2 class="font-serif text-3xl font-bold tracking-wide text-gold-gradient mb-2">
+        ԱՐՍԵՆ
+      </h2>
+      <p class="text-sm text-cream/75 mb-8 leading-relaxed">
+        Զինվորի վերադարձի հրավիրատոմս
+      </p>
+
+      <button id="openInviteBtn" type="button" class="btn-gold w-full rounded-full py-3.5 px-6 text-sm font-semibold tracking-wide cursor-pointer">
+        Բացել հրավիրատոմսը
+      </button>
+
+      <p class="mt-4 text-[11px] text-cream/45">
+        14.01.2027 • 16.01.2027
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SCROLLABLE INVITATION ==================== -->
+  <main class="mx-auto w-full max-w-md sm:max-w-lg px-4 pb-20 pt-6">
+    <!-- Elegant Container Frame -->
+    <div class="rounded-[2rem] border border-gold-500/25 bg-olive-800/70 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.55)] overflow-hidden">
+
+      <!-- 1. HERO SECTION -->
+      <section class="relative px-6 pt-16 pb-14 text-center border-b border-gold-500/20">
+        <!-- Subtle Top Ornament -->
+        <div class="mx-auto mb-6 flex items-center justify-center gap-3 text-gold-500/70">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-500/60"></span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-500/60"></span>
+        </div>
+
+        <p class="text-xs font-semibold tracking-[0.28em] text-gold-400 uppercase mb-4">
+          ԲԱՐԻ ՎԵՐԱԴԱՐՁ
+        </p>
+
+        <h1 class="font-serif text-5xl sm:text-6xl font-bold tracking-wider text-gold-gradient mb-5">
+          ԱՐՍԵՆ
+        </h1>
+
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-olive-900/70 px-5 py-2 text-sm font-medium text-cream/90 mb-10">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
+          <span>14.01.2027 • Ժամը 18:30</span>
+        </div>
+
+        <!-- Scroll down indicator -->
+        <div class="flex flex-col items-center gap-1.5 text-gold-400/75 animate-float">
+          <span class="text-[11px] tracking-widest uppercase">Թերթեք ներքև</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- 2. INVITATION MESSAGE -->
+      <section class="reveal px-6 py-12 text-center border-b border-gold-500/15">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-gold-300 leading-snug mb-4">
+          Սիրելի՛ հարազատներ,<br />ընկերներ, մտերիմներ...
+        </h2>
+        <p class="text-sm sm:text-base text-cream/85 leading-relaxed max-w-sm mx-auto">
+          Վարդանյանների ընտանիքը սիրով հրավիրում է Ձեզ <strong class="text-gold-300 font-semibold">16.01.2027 թվ.-ին</strong> նշելու զինվոր Արսենի վերադարձի ամենասպասված միջոցառումը։
+        </p>
+      </section>
+
+      <!-- 3. LIVE COUNTDOWN TIMER -->
+      <section class="reveal px-6 py-10 text-center border-b border-gold-500/15 bg-olive-900/40">
+        <p class="text-[11px] font-semibold tracking-[0.22em] text-gold-400 uppercase mb-2">
+          Մինչև վերադարձը մնացել է
+        </p>
+        <p class="text-xs text-cream/60 mb-6">14 հունվարի, 2027 • Ժամը 18:30</p>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl border border-gold-500/25 bg-olive-800/90 py-3.5 px-2 shadow-inner">
+            <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</div>
+            <div class="mt-1 text-[11px] text-cream/65">Օր</div>
+          </div>
+          <div class="rounded-2xl border border-gold-500/25 bg-olive-800/90 py-3.5 px-2 shadow-inner">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</div>
+            <div class="mt-1 text-[11px] text-cream/65">Ժամ</div>
+          </div>
+          <div class="rounded-2xl border border-gold-500/25 bg-olive-800/90 py-3.5 px-2 shadow-inner">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</div>
+            <div class="mt-1 text-[11px] text-cream/65">Րոպե</div>
+          </div>
+          <div class="rounded-2xl border border-gold-500/25 bg-olive-800/90 py-3.5 px-2 shadow-inner">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</div>
+            <div class="mt-1 text-[11px] text-cream/65">Վրկ</div>
+          </div>
+        </div>
+        <p id="cd-message" class="mt-4 hidden text-sm font-medium text-gold-300"></p>
+      </section>
+
+      <!-- 4. SOLDIER'S STORY -->
+      <section class="reveal px-6 py-12 text-center border-b border-gold-500/15">
+        <p class="text-[11px] font-semibold tracking-[0.24em] text-gold-400 uppercase mb-3">
+          Զինվորի պատմությունը
+        </p>
+        <div class="relative rounded-2xl border border-gold-500/20 bg-olive-900/55 px-6 py-7">
+          <span class="block font-serif text-4xl leading-none text-gold-500/35 mb-2">«</span>
+          <p class="font-serif text-base sm:text-lg text-cream/90 leading-relaxed italic">
+            Սյունյաց լեռների ցրտերը դիմակայեց իր ջերմությամբ, պատրաստակամ պաշտպանեց հայրենիքի սահմանները և խաղաղությամբ վերադարձավ տուն։
+          </p>
+          <span class="block font-serif text-4xl leading-none text-gold-500/35 mt-2">»</span>
+        </div>
+      </section>
+
+      <!-- 5. SWIPEABLE PHOTO GALLERY -->
+      <section class="reveal py-12 border-b border-gold-500/15">
+        <div class="px-6 flex items-end justify-between mb-5">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.24em] text-gold-400 uppercase mb-1">
+              Հուշեր
+            </p>
+            <h3 class="font-serif text-2xl font-semibold text-cream">Լուսանկարներ</h3>
+          </div>
+          <!-- Add Photo Button -->
+          <label class="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-olive-900/70 px-3.5 py-2 text-xs font-medium text-gold-300 hover:bg-gold-500/15 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Ավելացնել նկար</span>
+            <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <!-- Carousel Wrapper -->
+        <div class="relative">
+          <div id="galleryTrack" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar gap-4 px-6 pb-2">
+            <!-- Initial Styled Placeholder Slides -->
+          </div>
+
+          <!-- Prev / Next Buttons -->
+          <button id="prevSlide" type="button" aria-label="Նախորդը" class="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-gold-500/40 bg-olive-950/80 text-gold-300 hover:bg-olive-800 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="nextSlide" type="button" aria-label="Հաջորդը" class="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-gold-500/40 bg-olive-950/80 text-gold-300 hover:bg-olive-800 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div id="galleryDots" class="mt-4 flex items-center justify-center gap-2"></div>
+        <p class="mt-3 px-6 text-center text-[11px] text-cream/45">
+          Թերթեք կողքերից կամ սեղմեք «Ավելացնել նկար»՝ ձեր լուսանկարները դիտելու համար
+        </p>
+      </section>
+
+      <!-- 6. EVENT SCHEDULE -->
+      <section class="reveal px-6 py-12 border-b border-gold-500/15">
+        <div class="text-center mb-9">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-gold-400 uppercase mb-2">
+            Օրվա ծրագիր
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-cream">16 հունվարի, 2027 թ.</h3>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative ml-3 border-l border-gold-500/35 pl-7 space-y-8">
+          <!-- Item 1: Venue -->
+          <div class="relative">
+            <span class="absolute -left-[34px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold-500 ring-4 ring-olive-800"></span>
+            <p class="text-xs font-semibold tracking-wider text-gold-400 mb-1">17:00</p>
+            <h4 class="text-base font-semibold text-cream">Հանդիսությունների սրահ</h4>
+            <p class="text-sm text-cream/75 mt-1 leading-relaxed">
+              «Դվին» Ռեստորանային համալիր (Մեծ սրահ)<br />
+              Կոթեջի 10-րդ փողոց
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%D4%B4%D5%BE%D5%AB%D5%B6+%D5%8C%D5%A5%D5%BD%D5%BF%D5%B8%D6%80%D5%A1%D5%B6%D5%A1%D5%B5%D5%AB%D5%B6+%D5%B0%D5%A1%D5%B4%D5%A1%D5%AC%D5%AB%D6%80+%D4%BF%D5%B8%D5%A9%D5%A5%D5%BB%D5%AB+10-%D6%80%D5%A4+%D6%83%D5%B8%D5%B2%D5%B8%D6%81"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-olive-900/80 px-4 py-2 text-xs font-medium text-gold-300 hover:bg-gold-500 hover:text-olive-950 transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Բացել քարտեզում</span>
+            </a>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative">
+            <span class="absolute -left-[34px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold-500 ring-4 ring-olive-800"></span>
+            <p class="text-xs font-semibold tracking-wider text-gold-400 mb-1">17:00</p>
+            <h4 class="text-base font-semibold text-cream">Զինվորի մուտք</h4>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative">
+            <span class="absolute -left-[34px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold-500 ring-4 ring-olive-800"></span>
+            <p class="text-xs font-semibold tracking-wider text-gold-400 mb-1">18:00</p>
+            <h4 class="text-base font-semibold text-cream">DJ</h4>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="relative">
+            <span class="absolute -left-[34px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold-500 ring-4 ring-olive-800"></span>
+            <p class="text-xs font-semibold tracking-wider text-gold-400 mb-1">22:00</p>
+            <h4 class="text-base font-semibold text-cream">Տորթի կտրման արարողություն</h4>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CLOSING NOTE -->
+      <section class="reveal px-6 py-12 text-center border-b border-gold-500/15 bg-olive-900/35">
+        <p class="font-serif text-base sm:text-lg text-cream/90 leading-relaxed max-w-sm mx-auto">
+          Սիրով սպասում ենք ձեզ, որ միասին գրկենք մեր զինվորին ու ասենք այն խոսքերը, որոնք այդքան երկար պահել էինք այս օրվա համար՝
+          <span class="block mt-2 text-xl font-semibold text-gold-gradient">բարի՜ վերադարձ</span>
+        </p>
+      </section>
+
+      <!-- 8. INTERACTIVE RSVP SECTION -->
+      <section id="rsvp" class="reveal px-6 py-12">
+        <div class="text-center mb-7">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-gold-400 uppercase mb-2">
+            Հաստատում
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-cream">Կմասնակցե՞ք արդյոք</h3>
+          <p class="text-xs text-cream/60 mt-1.5">Խնդրում ենք նախապես տեղեկացնել ձեր մասնակցության մասին</p>
+        </div>
+
+        <form id="rsvpForm" class="space-y-4">
+          <!-- Name Input -->
+          <div>
+            <label for="guestName" class="block text-xs font-medium text-cream/80 mb-1.5">
+              Ձեր անուն, ազգանունը
+            </label>
+            <input
+              id="guestName"
+              type="text"
+              required
+              placeholder="Օրինակ՝ Արամ Պետրոսյան"
+              class="w-full rounded-2xl border border-gold-500/25 bg-olive-900/80 px-4 py-3 text-sm text-cream placeholder:text-cream/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500/20 transition"
+            />
+          </div>
+
+          <!-- Attendance Toggle -->
+          <div>
+            <span class="block text-xs font-medium text-cream/80 mb-1.5">Մասնակցություն</span>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                data-status="yes"
+                class="rsvp-toggle rounded-2xl border border-gold-500/40 bg-gold-500 text-olive-950 font-semibold py-3 text-sm transition cursor-pointer"
+              >
+                Կգամ
+              </button>
+              <button
+                type="button"
+                data-status="no"
+                class="rsvp-toggle rounded-2xl border border-gold-500/30 bg-olive-900/80 text-cream/85 font-medium py-3 text-sm hover:border-gold-400 transition cursor-pointer"
+              >
+                Չեմ գա
+              </button>
+            </div>
+          </div>
+
+          <!-- Guest Count -->
+          <div id="guestCountWrapper">
+            <label for="guestCount" class="block text-xs font-medium text-cream/80 mb-1.5">
+              Հյուրերի քանակը
+            </label>
+            <select
+              id="guestCount"
+              class="w-full rounded-2xl border border-gold-500/25 bg-olive-900/80 px-4 py-3 text-sm text-cream focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500/20 transition"
+            >
+              <option value="1">1 հոգի</option>
+              <option value="2">2 հոգի</option>
+              <option value="3">3 հոգի</option>
+              <option value="4">4 հոգի</option>
+              <option value="5+">5 և ավելի հոգի</option>
+            </select>
+          </div>
+
+          <!-- Comment / Wish -->
+          <div>
+            <label for="guestWish" class="block text-xs font-medium text-cream/80 mb-1.5">
+              Մաղթանք կամ նշում <span class="text-cream/40">(ոչ պարտադիր)</span>
+            </label>
+            <textarea
+              id="guestWish"
+              rows="3"
+              placeholder="Գրեք ձեր բարեմաղթանքները Արսենին..."
+              class="w-full rounded-2xl border border-gold-500/25 bg-olive-900/80 px-4 py-3 text-sm text-cream placeholder:text-cream/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500/20 transition resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-gold w-full rounded-full py-3.5 text-sm font-semibold tracking-wide cursor-pointer mt-2"
+          >
+            Հաստատել
+          </button>
+        </form>
+
+        <!-- Confirmation Message Box (No alert()) -->
+        <div id="rsvpSuccess" class="hidden mt-5 rounded-2xl border border-gold-500/40 bg-gold-500/10 p-4 text-center">
+          <p id="rsvpSuccessText" class="text-sm font-medium text-gold-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Expandable Saved Responses List for Host Testing -->
+        <div class="mt-8 border-t border-gold-500/15 pt-5">
+          <button
+            id="toggleResponsesBtn"
+            type="button"
+            class="w-full flex items-center justify-between text-xs text-cream/60 hover:text-gold-300 transition cursor-pointer py-1"
+          >
+            <span>Պահպանված պատասխաններ (<span id="responsesCount">0</span>)</span>
+            <svg id="toggleArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="responsesListWrap" class="hidden mt-3 space-y-2.5">
+            <div id="responsesList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+            <button
+              id="clearResponsesBtn"
+              type="button"
+              class="text-[11px] text-cream/40 hover:text-red-300 transition cursor-pointer underline"
+            >
+              Մաքրել ցուցակը
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-olive-950/60 py-6 text-center text-[11px] tracking-widest text-cream/40 uppercase border-t border-gold-500/15">
+        Վարդանյանների ընտանիք • 2027
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // 1. Cover / Envelope screen open logic
+    const coverScreen = document.getElementById('coverScreen');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+    openInviteBtn.addEventListener('click', () => {
+      coverScreen.classList.add('opened');
+      document.body.style.overflow = '';
+    });
+
+    // 2. Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealEls.forEach((el) => observer.observe(el));
+
+    // 3. Live Countdown Timer to 2027-01-14T18:30:00
+    const targetDate = new Date('2027-01-14T18:30:00').getTime();
+    const dEl = document.getElementById('cd-days');
+    const hEl = document.getElementById('cd-hours');
+    const mEl = document.getElementById('cd-minutes');
+    const sEl = document.getElementById('cd-seconds');
+    const cdMsg = document.getElementById('cd-message');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        dEl.textContent = '00';
+        hEl.textContent = '00';
+        mEl.textContent = '00';
+        sEl.textContent = '00';
+        cdMsg.textContent = 'Այսօր մեր զինվորի վերադարձի օրն է։ Բարի՜ վերադարձ։';
+        cdMsg.classList.remove('hidden');
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
+      const minutes = Math.floor((diff / 60000) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(minutes).padStart(2, '0');
+      sEl.textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Swipeable Photo Gallery with FileReader upload
+    const galleryTrack = document.getElementById('galleryTrack');
+    const galleryDots = document.getElementById('galleryDots');
+    const photoUploadInput = document.getElementById('photoUploadInput');
+    const prevSlideBtn = document.getElementById('prevSlide');
+    const nextSlideBtn = document.getElementById('nextSlide');
+
+    const slidesData = [
+      { label: 'Արսեն', sub: 'Հպարտ զինվոր', src: null },
+      { label: 'Ընտանեկան', sub: 'Միասին՝ միշտ', src: null },
+      { label: 'Ծառայություն', sub: 'Սյունյաց լեռներում', src: null }
+    ];
+
+    function renderGallery() {
+      galleryTrack.innerHTML = '';
+      galleryDots.innerHTML = '';
+
+      slidesData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'snap-center shrink-0 w-[82%] sm:w-[76%] aspect-[4/5] rounded-2xl border border-gold-500/30 bg-olive-900/80 overflow-hidden relative flex flex-col items-center justify-center text-center shadow-lg';
+
+        if (item.src) {
+          card.innerHTML = `
+            <img src="${item.src}" alt="${item.label}" class="h-full w-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-olive-950/90 via-olive-950/40 to-transparent p-4 text-left">
+              <p class="text-sm font-semibold text-gold-300">${item.label}</p>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="p-6 flex flex-col items-center justify-center h-full w-full bg-[radial-gradient(circle_at_center,rgba(212,180,117,0.12),transparent_70%)]">
+              <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-gold-500/35 text-gold-400/80">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <p class="font-serif text-xl font-semibold text-gold-300">${item.label}</p>
+              <p class="text-xs text-cream/55 mt-1">${item.sub}</p>
+              <span class="mt-5 rounded-full border border-gold-500/20 px-3 py-1 text-[10px] text-cream/45 uppercase tracking-wider">Լուսանկարի տեղ</span>
+            </div>
+          `;
+        }
+        galleryTrack.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-gold-400' : 'w-2 bg-gold-500/30'}`;
+        dot.addEventListener('click', () => {
+          card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+        galleryDots.appendChild(dot);
+      });
+    }
+
+    function updateActiveDot() {
+      const cards = galleryTrack.children;
+      if (!cards.length) return;
+      const trackCenter = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      Array.from(cards).forEach((card, i) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(trackCenter - cardCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      });
+      Array.from(galleryDots.children).forEach((dot, i) => {
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${i === closestIdx ? 'w-6 bg-gold-400' : 'w-2 bg-gold-500/30'}`;
+      });
+    }
+
+    galleryTrack.addEventListener('scroll', updateActiveDot, { passive: true });
+    prevSlideBtn.addEventListener('click', () => {
+      galleryTrack.scrollBy({ left: -galleryTrack.clientWidth * 0.78, behavior: 'smooth' });
+    });
+    nextSlideBtn.addEventListener('click', () => {
+      galleryTrack.scrollBy({ left: galleryTrack.clientWidth * 0.78, behavior: 'smooth' });
+    });
+
+    photoUploadInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          // Replace first empty placeholder if available, otherwise append
+          const emptyIdx = slidesData.findIndex((s) => s.src === null);
+          if (emptyIdx !== -1) {
+            slidesData[emptyIdx].src = ev.target.result;
+          } else {
+            slidesData.push({ label: 'Հուշեր', sub: '', src: ev.target.result });
+          }
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      photoUploadInput.value = '';
+    });
+
+    renderGallery();
+
+    // 5. Interactive RSVP Form with localStorage
+    const STORAGE_KEY = 'arsen_homecoming_rsvp_v1';
+    let selectedStatus = 'yes';
+    const toggleBtns = document.querySelectorAll('.rsvp-toggle');
+    const guestCountWrapper = document.getElementById('guestCountWrapper');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSuccessText = document.getElementById('rsvpSuccessText');
+    const toggleResponsesBtn = document.getElementById('toggleResponsesBtn');
+    const toggleArrow = document.getElementById('toggleArrow');
+    const responsesListWrap = document.getElementById('responsesListWrap');
+    const responsesList = document.getElementById('responsesList');
+    const responsesCount = document.getElementById('responsesCount');
+    const clearResponsesBtn = document.getElementById('clearResponsesBtn');
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStatus = btn.dataset.status;
+        toggleBtns.forEach((b) => {
+          if (b.dataset.status === selectedStatus) {
+            b.className = 'rsvp-toggle rounded-2xl border border-gold-500/40 bg-gold-500 text-olive-950 font-semibold py-3 text-sm transition cursor-pointer';
+          } else {
+            b.className = 'rsvp-toggle rounded-2xl border border-gold-500/30 bg-olive-900/80 text-cream/85 font-medium py-3 text-sm hover:border-gold-400 transition cursor-pointer';
+          }
+        });
+        guestCountWrapper.style.display = selectedStatus === 'yes' ? 'block' : 'none';
+      });
+    });
+
+    function loadResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderResponses() {
+      const list = loadResponses();
+      responsesCount.textContent = list.length;
+      if (!list.length) {
+        responsesList.innerHTML = '<p class="text-xs text-cream/40 text-center py-2">Դեռ պատասխաններ չկան։</p>';
+        return;
+      }
+      responsesList.innerHTML = list.map((item) => `
+        <div class="rounded-xl border border-gold-500/20 bg-olive-900/70 p-3 text-left">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-cream">${item.name}</span>
+            <span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${item.status === 'yes' ? 'bg-gold-500/20 text-gold-300' : 'bg-white/10 text-cream/65'}">
+              ${item.status === 'yes' ? `Կգա • ${item.count}` : 'Չի գա'}
+            </span>
+          </div>
+          ${item.wish ? `<p class="mt-1.5 text-xs text-cream/70 italic">«${item.wish}»</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      if (!name) return;
+      const count = selectedStatus === 'yes' ? document.getElementById('guestCount').value : '0';
+      const wish = document.getElementById('guestWish').value.trim();
+
+      const list = loadResponses();
+      list.unshift({
+        name,
+        status: selectedStatus,
+        count,
+        wish,
+        ts: Date.now()
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+
+      rsvpSuccessText.textContent = selectedStatus === 'yes'
+        ? `Շնորհակալություն, ${name}։ Սիրով սպասում ենք ձեզ հունվարի 16-ին՝ «Դվին» ռեստորանային համալիրում։`
+        : `Շնորհակալություն պատասխանի համար, ${name}։ Ձեր արձագանքը պահպանվեց։`;
+      rsvpSuccess.classList.remove('hidden');
+      rsvpForm.reset();
+      selectedStatus = 'yes';
+      toggleBtns[0].click();
+      renderResponses();
+    });
+
+    toggleResponsesBtn.addEventListener('click', () => {
+      const isHidden = responsesListWrap.classList.contains('hidden');
+      responsesListWrap.classList.toggle('hidden');
+      toggleArrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    clearResponsesBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      renderResponses();
+    });
+
+    renderResponses();
+  </script>
+</body>
+</html>
